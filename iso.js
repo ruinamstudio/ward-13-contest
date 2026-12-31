@@ -1,10 +1,11 @@
 (function () {
   'use strict';
   let real = null; try { real = window.localStorage; real.getItem(''); } catch { real = null; }
-  const mem = new Map(), base = {
+  const TAG = 'w13c:'; let kept = {}; if (!real) try { if (window.name.startsWith(TAG)) kept = JSON.parse(window.name.slice(TAG.length)) || {}; } catch { }
+  const mem = new Map(Object.entries(kept)), keep = () => { try { window.name = TAG + JSON.stringify(Object.fromEntries(mem)); } catch { } }, base = {
     get: k => { try { return real ? real.getItem(k) : mem.has(k) ? mem.get(k) : null; } catch { return mem.has(k) ? mem.get(k) : null; } },
-    set: (k, v) => { if (real) real.setItem(k, v); else mem.set(k, v); },
-    del: k => { if (real) real.removeItem(k); else mem.delete(k); },
+    set: (k, v) => { if (real) real.setItem(k, v); else { mem.set(k, v); keep(); } },
+    del: k => { if (real) real.removeItem(k); else { mem.delete(k); keep(); } },
     keys: () => real ? Object.keys(real) : [...mem.keys()]
   };
   const ROUTE = 'w13c_route', route = base.get(ROUTE) === 'full' ? 'full' : 'short', P = `w13c_${route}_`;
