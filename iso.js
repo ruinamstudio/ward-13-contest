@@ -18,7 +18,7 @@
   });
   try { Object.defineProperty(window, 'localStorage', { configurable: true, value: box }); } catch { }
   const pick = r => { try { base.set(ROUTE, r); base.set(`w13c_${r}_ok`, '1'); } catch { } };
-  window.W13Contest = { route, short: route === 'short', pick, agreed: () => base.get(ROUTE) !== null && api.getItem('ok') === '1' };
+  window.W13Contest = { route, short: route === 'short', pick, finish: () => { try { base.set('w13c_done', '1'); } catch { } }, finished: () => base.get('w13c_done') === '1', agreed: () => base.get(ROUTE) !== null && api.getItem('ok') === '1' };
   const first = (k, v) => { try { if (api.getItem(k) === null) api.setItem(k, v); } catch { } };
   first('ward13_streamer', '1'); first('ward13_veil_1', '1'); first('ward13_veil_2', '0'); first('ward13_veil_3', '1'); first('ward13_soft', '1'); first('ward13_chat', '1');
   const st = document.createElement('style'); st.textContent = '[data-lang-row],.locale-picker,.setting-item:has(#lang-select),#support-door-panel,.patient-note{display:none!important}'; document.head.append(st);
